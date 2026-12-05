@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  titulo: [string, string];
+  boton?: string;
+  href?: string;
+}
+const { titulo, boton = 'Contáctenos', href = '/contacto/' } = Astro.props;
+---
+
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="wrap cta-band__inner">
+    <h2 id="cta-title" class="h2 h2--md cta-band__title">
+      <span>{titulo[0]}</span>
+      <span class="cta-band__title-2">{titulo[1]}</span>
+    </h2>
+    <a class="btn btn--gold" href={href}>{boton} <Icon name="arrow" /></a>
+  </div>
+</section>

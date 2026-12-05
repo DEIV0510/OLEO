@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Picture from '../components/Picture.astro';
+import { POLITICAS, POLITICAS_CIERRE } from '../data/contenido.ts';
+
+const lead = 'Las políticas que orientan el trabajo en la planta, con nuestros colaboradores, proveedores y la comunidad.';
+---
+
+<Base title="Políticas | Calidad, seguridad y sostenibilidad — Morano Oleo" description="Políticas de calidad, seguridad y salud en el trabajo, sostenibilidad, prevención de alcohol y drogas y seguridad vial de Morano Oleo." path="/politicas/" current="/politicas/">
+  <PageHead migas={[['Nosotros', '/#nosotros'], ['Políticas']]} titulo={['Políticas', 'corporativas.']} lead={lead} saltos={POLITICAS.map((p) => ({ href: `#${p.slug}`, label: p.titulo.replace('Política de ', '') }))} saltosLabel="Políticas" />
+  <section class="section policies" aria-label="Políticas">
+    <div class="wrap grid policies__grid">
+      <figure class="policies__media framed reveal">
+        <div class="reveal-mask photo">
+          <Picture name="planta-tanques-2" alt="Tanques y patio de la planta de beneficio" sizes="(min-width: 1024px) 30vw, 92vw" />
+        </div>
+      </figure>
+      <ol class="policies__list" role="list">
+        {
+          POLITICAS.map((p, i) => (
+            <li class="policies__item reveal" id={p.slug}>
+              <span class="policies__n num">{String(i + 1).padStart(2, '0')}</span>
+              <h2 class="policies__title">{p.titulo}</h2>
+              <div class="policies__text">
+                {p.texto.map((t) => <p>{t}</p>)}
+              </div>
+            </li>
+          ))
+        }
+        <li class="policies__close reveal"><p class="muted">{POLITICAS_CIERRE}</p></li>
+      </ol>
+    </div>
+  </section>
+</Base>

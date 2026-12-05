@@ -1,0 +1,106 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { NAV, SITE } from '../lib/site.ts';
+
+interface Props {
+  overlay: boolean;
+  current?: string;
+}
+const { overlay, current } = Astro.props;
+const isCurrent = (href: string) => (current && current !== '/' && href === current ? 'page' : undefined);
+const inSub = (sub: { href: string }[]) => sub.some((s) => s.href === current);
+---
+
+<header class="site-header" data-header data-overlay={overlay ? 'true' : 'false'} data-solid={overlay ? 'false' : 'true'}>
+  <div class="wrap site-header__inner">
+    <a class="site-header__brand" href="/" aria-label="Morano Oleo — Inicio">
+      <Logo class="site-header__logo" />
+    </a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul role="list">
+        {
+          NAV.map((l) =>
+            l.sub ? (
+              <li class="nav-drop" data-drop>
+                <button class:list={['nav-drop__btn', { 'is-current': inSub(l.sub) }]} type="button" aria-expanded="false" aria-controls="drop-nosotros" data-drop-btn>
+                  {l.label}
+                  <Icon name="chevron" size={14} />
+                </button>
+                <div class="nav-drop__panel" id="drop-nosotros" data-drop-panel>
+                  <ul role="list">
+                    {l.sub.map((s) => (
+                      <li>
+                        <a href={s.href} aria-current={isCurrent(s.href)}>
+                          <span class="nav-drop__name">{s.label}</span>
+                          <span class="nav-drop__area">{s.texto}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ) : l.externo ? (
+              <li>
+                <a href={l.href} rel="noopener" target="_blank">
+                  {l.label}
+                  <Icon name="arrow-up-right" size={12} />
+                </a>
+              </li>
+            ) : (
+              <li>
+                <a href={l.href} aria-current={isCurrent(l.href)}>{l.label}</a>
+              </li>
+            )
+          )
+        }
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="btn btn--gold btn--sm site-header__cta" href="/contacto/">Contacto</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-controls="mobile-menu">
+        <Icon name="menu" />
+        <span class="visually-hidden">Menú</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="mobile-menu" class="menu" aria-label="Menú">
+  <div class="menu__top">
+    <a class="menu__brand" href="/" data-menu-close><Logo class="menu__logo" eager={false} /></a>
+    <button class="icon-btn" type="button" data-menu-close><Icon name="close" /><span class="visually-hidden">Cerrar</span></button>
+  </div>
+  <nav class="menu__nav" aria-label="Principal">
+    <ol role="list">
+      <li><a href="/" data-menu-close><span class="menu__idx num">01</span>Inicio</a></li>
+      {
+        NAV.map((l, i) => (
+          <li>
+            <a href={l.href} data-menu-close rel={l.externo ? 'noopener' : undefined} target={l.externo ? '_blank' : undefined}>
+              <span class="menu__idx num">{String(i + 2).padStart(2, '0')}</span>
+              {l.label}
+              {l.externo && <Icon name="arrow-up-right" size={16} />}
+            </a>
+            {l.sub && (
+              <ul role="list" class="menu__sub">
+                {l.sub.slice(1).map((s) => (
+                  <li>
+                    <a href={s.href} data-menu-close>{s.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+  <div class="menu__foot">
+    <a class="btn btn--gold btn--block" href="/contacto/" data-menu-close>Contacto</a>
+    <div class="menu__meta">
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a href={SITE.telefonoHref}>{SITE.telefono}</a>
+    </div>
+  </div>
+</dialog>

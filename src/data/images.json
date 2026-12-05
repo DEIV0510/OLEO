@@ -1,0 +1,307 @@
+{
+  "dron-poster": {
+    "width": 1280,
+    "height": 720,
+    "widths": [
+      960,
+      1280
+    ],
+    "color": "#d8d8c8",
+    "v": "86276f8e"
+  },
+  "planta-tanques": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      640,
+      960,
+      1280
+    ],
+    "color": "#b8d8e8",
+    "v": "db029aa6"
+  },
+  "planta-tanques-2": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      640,
+      960,
+      1280
+    ],
+    "color": "#080808",
+    "v": "1876388b"
+  },
+  "planta-aerea": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      960,
+      1440,
+      1600
+    ],
+    "color": "#98b8d8",
+    "v": "fc6894cf"
+  },
+  "planta-aerea-2": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      640,
+      960,
+      1280
+    ],
+    "color": "#e8e8f8",
+    "v": "5be272f8"
+  },
+  "planta-cenital": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      640,
+      960,
+      1280
+    ],
+    "color": "#b8b8b8",
+    "v": "e61658d5"
+  },
+  "planta-interior": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      640,
+      960,
+      1200
+    ],
+    "color": "#081818",
+    "v": "fbf34219"
+  },
+  "planta-exterior": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      640,
+      960,
+      1280
+    ],
+    "color": "#4888e8",
+    "v": "710a1dac"
+  },
+  "planta-cielo": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      960,
+      1440,
+      1600
+    ],
+    "color": "#080808",
+    "v": "45a0fcb8"
+  },
+  "racimos": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      640,
+      960
+    ],
+    "color": "#180808",
+    "v": "0744500e"
+  },
+  "racimo": {
+    "width": 1600,
+    "height": 2401,
+    "widths": [
+      640,
+      960,
+      1280
+    ],
+    "color": "#181818",
+    "v": "f465fac6"
+  },
+  "cosecha": {
+    "width": 1600,
+    "height": 2401,
+    "widths": [
+      640,
+      960,
+      1280
+    ],
+    "color": "#383828",
+    "v": "4202ced5"
+  },
+  "cultivo": {
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      640,
+      960,
+      1280
+    ],
+    "color": "#384828",
+    "v": "6777f055"
+  },
+  "fruto": {
+    "width": 2560,
+    "height": 1509,
+    "widths": [
+      640,
+      960,
+      1280
+    ],
+    "color": "#d8c8b8",
+    "v": "0ef6e466"
+  },
+  "asistencia": {
+    "width": 1200,
+    "height": 480,
+    "widths": [
+      640,
+      960,
+      1200
+    ],
+    "color": "#080808",
+    "v": "a8759e5c"
+  },
+  "logistica": {
+    "width": 1600,
+    "height": 722,
+    "widths": [
+      640,
+      960,
+      1280
+    ],
+    "color": "#383828",
+    "v": "24bc2a15"
+  },
+  "palmas": {
+    "width": 1280,
+    "height": 853,
+    "widths": [
+      960,
+      1280
+    ],
+    "color": "#f8f8f8",
+    "v": "bcb964a2"
+  },
+  "fruto-planta": {
+    "width": 1200,
+    "height": 480,
+    "widths": [
+      640,
+      960,
+      1200
+    ],
+    "color": "#585848",
+    "v": "097f4dc0"
+  },
+  "flores": {
+    "width": 1200,
+    "height": 480,
+    "widths": [
+      640,
+      960,
+      1200
+    ],
+    "color": "#f8f808",
+    "v": "3cafbe4a"
+  },
+  "p-fomento": {
+    "width": 960,
+    "height": 721,
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "color": "#f8f8f8",
+    "v": "6d7b3ce8"
+  },
+  "p-vocacional": {
+    "width": 960,
+    "height": 720,
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "color": "#281818",
+    "v": "a93304cd"
+  },
+  "p-taekwondo": {
+    "width": 960,
+    "height": 960,
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "color": "#c8c8d8",
+    "v": "0d0fb542"
+  },
+  "p-cuento": {
+    "width": 960,
+    "height": 720,
+    "widths": [
+      480,
+      800,
+      960
+    ],
+    "color": "#181818",
+    "v": "9daea839"
+  },
+  "p-sembraton": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "color": "#182818",
+    "v": "2d50d4ce"
+  },
+  "n-encuentro-1": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "color": "#f8f8f8",
+    "v": "702c21af"
+  },
+  "n-nitrofert": {
+    "width": 1600,
+    "height": 1375,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "color": "#a87848",
+    "v": "240652db"
+  },
+  "n-educacion": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "color": "#686858",
+    "v": "5724119a"
+  },
+  "n-encuentro-2": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "color": "#e8e8e8",
+    "v": "1b581ae9"
+  }
+}

@@ -1,0 +1,15 @@
+---
+// Logotipo oficial de Morano Oleo. No lleva negro en las letras: la misma
+// versión sirve sobre fondo claro y sobre la foto o el negro.
+import brand from '../data/brand.json';
+interface Props {
+  class?: string;
+  eager?: boolean;
+}
+const { class: cls = '', eager = true } = Astro.props;
+const d = brand.oleo;
+---
+
+<span class:list={['logo', cls]}>
+  <img class="logo__img" src="/brand/oleo.png" width={d.width} height={d.height} alt="Morano Oleo — Planta de beneficio" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+</span>

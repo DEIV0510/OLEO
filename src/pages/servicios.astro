@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Bloques from '../components/Bloques.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SERVICIOS } from '../data/contenido.ts';
+
+const lead = 'Acompañamos a los proveedores de fruta de nuestro núcleo palmero con asistencia técnica, recolección de la fruta y asesoría en sostenibilidad.';
+---
+
+<Base title="Servicios | Asistencia técnica y recolección de fruta para palmicultores — Morano Oleo" description={lead} path="/servicios/" current="/servicios/">
+  <PageHead migas={[['Servicios']]} titulo={['Servicios', 'para el núcleo palmero.']} lead={lead} saltos={SERVICIOS.map((p) => ({ href: `#${p.slug}`, label: p.titulo }))} saltosLabel="Servicios" />
+  <Bloques bloques={SERVICIOS} />
+  <CtaBand titulo={['¿Es proveedor', 'de fruta?']} boton="Escríbanos" />
+</Base>

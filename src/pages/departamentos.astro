@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Bloques from '../components/Bloques.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { DEPARTAMENTOS } from '../data/contenido.ts';
+
+const lead = 'Cinco áreas trabajan coordinadas para que cada racimo que llega a la planta se convierta en producto de calidad.';
+---
+
+<Base title="Departamentos | Morano Oleo — Planta de beneficio" description="Dirección de Planta, Logística, Agronómico, Relaciones Corporativas y Administrativo y Financiero: así se organiza Morano Oleo." path="/departamentos/" current="/departamentos/">
+  <PageHead migas={[['Nosotros', '/#nosotros'], ['Departamentos']]} titulo={['Departamentos', 'de la planta.']} lead={lead} saltos={DEPARTAMENTOS.map((p) => ({ href: `#${p.slug}`, label: p.titulo }))} saltosLabel="Departamentos" />
+  <Bloques bloques={DEPARTAMENTOS} />
+  <CtaBand titulo={['¿Quiere trabajar', 'con nosotros?']} boton="Contáctenos" />
+</Base>

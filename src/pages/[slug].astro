@@ -1,0 +1,82 @@
+---
+// Cada comunicado en su dirección de siempre (/<slug>/), con el PDF incrustado
+// en pantallas grandes y botones para abrirlo o descargarlo.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { COMUNICADOS, fecha, type Comunicado } from '../data/contenido.ts';
+import { SITE } from '../lib/site.ts';
+
+export function getStaticPaths() {
+  return COMUNICADOS.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: Comunicado };
+const path = `/${c.slug}/`;
+const pdf = `/docs/comunicados/${c.pdf}`;
+const otros = COMUNICADOS.filter((o) => o !== c);
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    ['Inicio', '/'],
+    ['Comunicados', '/blog/'],
+    [c.titulo, path],
+  ].map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.url + url })),
+};
+---
+
+<Base title={`${c.titulo} | Comunicados — Morano Oleo`} description={c.resumen} path={path} current="/blog/" ogType="article" jsonLd={[breadcrumb]}>
+  <article class="doc-page">
+    <header class="page-head">
+      <div class="wrap article__wrap">
+        <ol class="breadcrumb" role="list">
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/blog/">Comunicados</a></li>
+        </ol>
+        <p class="label">Comunicado · {fecha(c.fecha)}</p>
+        <h1 class="article__title">{c.titulo}</h1>
+        <p class="lead page-head__lead">{c.resumen}</p>
+        <dl class="doc-page__meta">
+          {c.documento && (
+            <div>
+              <dt>Fecha del documento</dt>
+              <dd>{fecha(c.documento)}</dd>
+            </div>
+          )}
+          <div>
+            <dt>Archivo</dt>
+            <dd>PDF · {c.kb} KB</dd>
+          </div>
+        </dl>
+        <div class="hero__ctas">
+          <a class="btn" href={pdf} target="_blank" rel="noopener">Abrir el PDF <Icon name="arrow-up-right" size={16} /></a>
+          <a class="btn btn--outline" href={pdf} download>Descargar <Icon name="download" size={16} /></a>
+        </div>
+      </div>
+    </header>
+    <div class="wrap article__wrap doc-page__view">
+      <iframe class="pdf-view" src={`${pdf}#view=FitH`} title={`Documento: ${c.titulo}`} loading="lazy"></iframe>
+    </div>
+  </article>
+  <section class="section doc-more" aria-labelledby="more-title">
+    <div class="wrap article__wrap">
+      <div class="docs-teaser__head">
+        <h2 id="more-title" class="h3">Otros comunicados</h2>
+        <a class="link" href="/blog/">Todos <Icon name="arrow" /></a>
+      </div>
+      <ul class="docs" role="list">
+        {
+          otros.map((o) => (
+            <li>
+              <a class="docs__item" href={`/${o.slug}/`}>
+                <Icon name="doc" size={22} />
+                <span class="docs__title">{o.titulo}</span>
+                <span class="docs__date">{fecha(o.documento ?? o.fecha)}</span>
+                <Icon name="arrow" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>

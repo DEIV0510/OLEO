@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Picture from '../components/Picture.astro';
+import { SOSTENIBILIDAD as S } from '../data/contenido.ts';
+
+const saltos = [
+  { href: '#programas', label: 'Programas sociales' },
+  { href: '#asomuetuc', label: 'Asomuetuc' },
+  { href: '#ambiental', label: 'Compromiso ambiental' },
+  { href: '#iscc', label: 'Certificación ISCC' },
+];
+---
+
+<Base
+  title="Sostenibilidad | Responsabilidad social y compromiso ambiental — Morano Oleo"
+  description="Educación, recreación, medio ambiente y emprendimiento en el núcleo palmero: programas sociales, Asomuetuc, compromiso ambiental y certificación ISCC de Morano Oleo."
+  path="/sostenibilidad/"
+  current="/sostenibilidad/"
+>
+  <PageHead migas={[['Sostenibilidad']]} titulo={['Sostenibilidad', 'con el núcleo palmero.']} lead={S.intro} saltos={saltos} />
+
+  <section class="section rse" aria-labelledby="rse-title">
+    <div class="wrap grid rse__grid">
+      <div class="rse__text">
+        <p class="label reveal">Responsabilidad social empresarial</p>
+        <h2 id="rse-title" class="h2 h2--md reveal">Cuatro ejes de trabajo.</h2>
+        <ol class="rse__ejes" role="list">
+          {S.ejes.map((e, i) => <li class="reveal" data-delay={i * 70}><span class="num">{String(i + 1).padStart(2, '0')}</span>{e}</li>)}
+        </ol>
+      </div>
+      <figure class="rse__media reveal">
+        <div class="reveal-mask photo"><Picture name="palmas" alt="Calle entre palmas de aceite en un cultivo del núcleo" sizes="(min-width: 1024px) 50vw, 92vw" /></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section programs" id="programas" aria-labelledby="programs-title">
+    <div class="wrap">
+      <div class="values__head">
+        <p class="label reveal">Programas sociales</p>
+        <h2 id="programs-title" class="h2 h2--md reveal">En Tucurinca y Guacamayal.</h2>
+      </div>
+      <ol class="cards cards--programs" role="list">
+        {
+          S.programas.map((p, i) => (
+            <li class="card reveal" data-delay={(i % 3) * 90}>
+              <div class="card__media photo">
+                <Picture name={p.foto} alt={`Programa ${p.titulo}`} sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" />
+              </div>
+              <span class="card__n">{p.eje}</span>
+              <h3 class="card__title">{p.titulo}</h3>
+              <p class="card__text">{p.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="asomuetuc" id="asomuetuc" aria-labelledby="asomuetuc-title">
+    <div class="wrap grid asomuetuc__grid">
+      <div class="asomuetuc__head">
+        <p class="label reveal">Emprendimiento</p>
+        <h2 id="asomuetuc-title" class="h2 h2--md reveal">{S.asomuetuc.titulo}</h2>
+        <p class="asomuetuc__sub reveal">{S.asomuetuc.subtitulo}</p>
+      </div>
+      <div class="asomuetuc__body">
+        {S.asomuetuc.texto.map((t) => <p class="reveal">{t}</p>)}
+        <p class="asomuetuc__tel reveal">
+          Para contratar sus servicios:
+          {S.asomuetuc.telefonos.map((t, i) => <>{i > 0 && ' · '}<a href={t.href}>{t.texto}</a></>)}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ambiental" id="ambiental" aria-labelledby="ambiental-title">
+    <div class="wrap grid ambiental__grid">
+      <figure class="ambiental__media framed reveal">
+        <div class="reveal-mask photo"><Picture name="planta-cenital" alt="Vista cenital de la planta de beneficio" sizes="(min-width: 1024px) 36vw, 92vw" /></div>
+      </figure>
+      <div class="ambiental__text">
+        <p class="label reveal">Compromiso ambiental</p>
+        <h2 id="ambiental-title" class="h2 h2--md reveal">
+          <span>Producción responsable</span>
+          <span class="sustain__title-2">con el entorno.</span>
+        </h2>
+        {S.ambiental.map((t, i) => <p class:list={['reveal', i === 0 ? 'lead' : 'muted']}>{t}</p>)}
+      </div>
+    </div>
+    <div class="wrap" id="iscc">
+      <div class="iscc iscc--oleo reveal">
+        <img class="iscc__seal" src="/img/iscc-520.webp" width="520" height="188" alt="ISCC Certificate Holder — International Sustainability & Carbon Certification" loading="lazy" decoding="async" />
+        <div class="iscc__body">
+          <h2 class="iscc__title">Certificación ISCC</h2>
+          <p class="muted">{S.iscc}</p>
+        </div>
+        <div class="iscc__fundepalma">
+          <img src="/img/fundepalma.webp" width="225" height="183" alt="Fundepalma — Sembramos progreso social" loading="lazy" decoding="async" />
+          <p class="muted">Fundepalma, nuestra fundación, acompaña los programas sociales del núcleo palmero.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

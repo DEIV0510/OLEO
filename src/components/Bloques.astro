@@ -1,0 +1,42 @@
+---
+// Bloques alternos con foto fija a un lado (productos, servicios, departamentos).
+import Picture from './Picture.astro';
+import type { Bloque } from '../data/contenido.ts';
+interface Props {
+  bloques: Bloque[];
+  /** Título de la lista de puntos de cada bloque (p. ej. «Usos»). */
+  puntosLabel?: string;
+}
+const { bloques, puntosLabel } = Astro.props;
+---
+
+{
+  bloques.map((b, i) => (
+    <section class:list={['line-block', { 'line-block--alt': i % 2 === 1 }]} id={b.slug} aria-labelledby={`${b.slug}-t`}>
+      <div class="wrap grid line-block__grid">
+        <figure class="line-block__media framed reveal">
+          <div class="reveal-mask photo">
+            <Picture name={b.foto} alt={b.alt} sizes="(min-width: 1024px) 34vw, 92vw" />
+          </div>
+        </figure>
+        <div class="line-block__body">
+          <p class="line-block__n num reveal">{String(i + 1).padStart(2, '0')}</p>
+          <h2 id={`${b.slug}-t`} class="h2 h2--md line-block__title reveal">{b.titulo}</h2>
+          <p class="lead line-block__text reveal">{b.texto}</p>
+          {b.puntos && (
+            <>
+              {puntosLabel && <p class="label line-block__label reveal">{puntosLabel}</p>}
+              <ul class="items" role="list">
+                {b.puntos.map((p, k) => (
+                  <li class="items__item reveal" data-delay={(k % 2) * 60}>
+                    <span class="items__name">{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      </div>
+    </section>
+  ))
+}

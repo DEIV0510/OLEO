@@ -1,0 +1,339 @@
+---
+import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
+import Icon from '../components/Icon.astro';
+import Contacto from '../components/Contacto.astro';
+import { COMUNICADOS, HOME, NOTICIAS_GRUPPO, PRODUCTOS, SERVICIOS, SOSTENIBILIDAD, VALORES, fecha } from '../data/contenido.ts';
+import { SITE } from '../lib/site.ts';
+import images from '../data/images.json';
+
+const poster = images['dron-poster'];
+const ejes = [
+  { titulo: 'Educación', texto: 'Fomento lector y orientación vocacional para niños y jóvenes de Tucurinca.' },
+  { titulo: 'Recreación', texto: 'Taekwondo para la población infantil de Tucurinca y cuento-terapia para el adulto mayor de Guacamayal.' },
+  { titulo: 'Medio ambiente', texto: 'Sembratón: reforestación de zonas que necesitan arborización.' },
+  { titulo: 'Emprendimiento', texto: 'Asomuetuc, la Asociación de Mujeres Emprendedoras de Tucurinca, acompañada por Fundepalma.' },
+];
+---
+
+<Base
+  title="Morano Oleo | Planta de beneficio de palma de aceite — Magdalena, Colombia"
+  description="Planta de beneficio de Morano Gruppo: extracción de aceite crudo de palma, aceite crudo de palmiste y torta de palmiste, con asistencia técnica y recolección para el núcleo palmero."
+  path="/"
+  overlayHeader
+  showLoader
+>
+  <!-- Portada: video del dron sobre la planta (póster mientras carga, o fijo con movimiento reducido) -->
+  <section class="hero hero--oleo" id="inicio" aria-labelledby="hero-title">
+    <div class="hero__media" data-parallax="0.1">
+      <Picture name="dron-poster" alt="" sizes="100vw" class="hero__pic" priority />
+      <video
+        class="hero__video"
+        data-hero-video
+        muted
+        loop
+        playsinline
+        preload="none"
+        width={poster.width}
+        height={poster.height}
+        aria-hidden="true"
+        tabindex="-1"
+        data-src="/video/planta-dron.mp4"
+        data-src-movil="/video/planta-dron-movil.mp4"></video>
+    </div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__content">
+        <p class="label hero__label">Planta de beneficio · Magdalena, Colombia</p>
+        <h1 id="hero-title" class="display hero__title">
+          <span class="visually-hidden">Morano Oleo — </span>
+          {HOME.heroTitulo.map((t) => <span class="hero__line"><span>{t}</span></span>)}
+        </h1>
+        <p class="lead hero__sub">{HOME.heroTexto}</p>
+        <div class="hero__ctas">
+          <a class="btn btn--gold" href="/productos/">Productos <Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href="/servicios/">Servicios</a>
+        </div>
+      </div>
+      <figure class="hero__inset">
+        <div class="framed hero__inset-frame">
+          <div class="photo"><Picture name="racimos" alt="Racimos de fruta fresca en el patio de la planta" sizes="(min-width: 1024px) 20vw, 1px" /></div>
+        </div>
+        <figcaption>Fruta fresca en el patio de la planta</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="hero__foot">
+        <ul class="hero__trust" role="list">
+          <li>Certificación ISCC</li>
+          <li>Núcleo palmero del Magdalena</li>
+          <li>Una empresa de Morano Gruppo</li>
+        </ul>
+        <div class="hero__aside">
+          <p class="hero__caption">La planta vista desde el aire</p>
+          <button class="video-btn" type="button" data-video-toggle aria-pressed="false" hidden>
+            <span class="video-btn__icon" aria-hidden="true"></span>
+            <span class="visually-hidden" data-label>Pausar video</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nosotros -->
+  <section class="section about" id="nosotros" aria-labelledby="about-title">
+    <div class="wrap grid about__grid">
+      <div class="about__text">
+        <p class="label reveal">Nuestra empresa</p>
+        <h2 id="about-title" class="h2 reveal">
+          <span>{HOME.nosotrosTitulo[0]}</span>
+          <span class="about__title-2">{HOME.nosotrosTitulo[1]}</span>
+        </h2>
+        <p class="lead reveal">{HOME.nosotros}</p>
+        <p class="muted reveal">{HOME.nosotrosNota}</p>
+        <a class="link reveal" href="/departamentos/">Conozca nuestros departamentos <Icon name="arrow" /></a>
+      </div>
+      <ol class="industries pillars-home" role="list">
+        {
+          HOME.pilares.map((p, i) => (
+            <li class="industries__item reveal" data-delay={i * 70}>
+              <span class="industries__n num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="industries__name">
+                {p.titulo}
+                <span class="pillars-home__txt">{p.texto}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+      <figure class="about__photo framed reveal">
+        <div class="reveal-mask photo">
+          <Picture name="planta-exterior" alt="Exterior de la planta de beneficio con sus tuberías y tanques" sizes="(min-width: 1024px) 36vw, 92vw" />
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Reseña y misión -->
+  <section class="purpose" aria-label="Reseña histórica y misión">
+    <div class="wrap purpose__grid">
+      <div class="purpose__item reveal">
+        <h2 class="purpose__h">Reseña histórica</h2>
+        <p class="purpose__text">{HOME.resena}</p>
+        <p class="purpose__note">{HOME.antecedentes}</p>
+      </div>
+      <div class="purpose__item reveal" data-delay="120">
+        <h2 class="purpose__h">Misión</h2>
+        <p class="purpose__text">{HOME.mision}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Productos -->
+  <section class="section products-teaser" aria-labelledby="products-title">
+    <div class="wrap grid products-teaser__grid">
+      <div class="products-teaser__intro">
+        <p class="label reveal">Productos</p>
+        <h2 id="products-title" class="h2 h2--md reveal">
+          <span>Del fruto de palma</span>
+          <span class="products-teaser__title-2">a la industria.</span>
+        </h2>
+        <p class="muted reveal">Procesamos racimos de fruta fresca de nuestro núcleo palmero para obtener aceites y subproductos que abastecen a las industrias de alimentos, limpieza, cosmética, oleoquímica y nutrición animal.</p>
+        <a class="btn btn--outline reveal" href="/productos/">Ver productos <Icon name="arrow" /></a>
+      </div>
+      <ol class="lines" role="list">
+        {
+          PRODUCTOS.map((p, i) => (
+            <li class="reveal" data-delay={i * 70}>
+              <a class="lines__item" href={`/productos/#${p.slug}`}>
+                <span class="lines__n num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="lines__body">
+                  <span class="lines__title">{p.titulo}</span>
+                  <span class="lines__text">{p.resumen}</span>
+                </span>
+                <Icon name="arrow" />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section class="section services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="news__head">
+        <div>
+          <p class="label reveal">Servicios</p>
+          <h2 id="services-title" class="h2 h2--md reveal">
+            <span>Junto al cultivador,</span>
+            <span class="services__title-2">desde el campo.</span>
+          </h2>
+        </div>
+        <a class="link reveal" href="/servicios/">Todos los servicios <Icon name="arrow" /></a>
+      </div>
+      <ol class="cards" role="list">
+        {
+          SERVICIOS.map((s, i) => (
+            <li class="card reveal" data-delay={i * 90}>
+              <a class="card__link" href={`/servicios/#${s.slug}`}>
+                <span class="card__media photo">
+                  <Picture name={s.foto} alt="" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" />
+                </span>
+                <span class="card__n num">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="card__title">{s.titulo}</h3>
+                <p class="card__text">{s.texto}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- La planta -->
+  <section class="plant" aria-labelledby="plant-title">
+    <div class="wrap">
+      <h2 id="plant-title" class="visually-hidden">La planta</h2>
+      <div class="plant__grid">
+        <figure class="plant__item plant__item--wide reveal">
+          <div class="reveal-mask photo"><Picture name="planta-aerea" alt="Vista aérea de la planta de beneficio rodeada de cultivos de palma" sizes="(min-width: 900px) 58vw, 92vw" /></div>
+          <figcaption>Planta de beneficio y cultivos del núcleo palmero</figcaption>
+        </figure>
+        <figure class="plant__item reveal" data-delay="120">
+          <div class="reveal-mask photo"><Picture name="planta-tanques" alt="Tanques de almacenamiento de aceite de la planta" sizes="(min-width: 900px) 34vw, 92vw" /></div>
+          <figcaption>Tanques de almacenamiento</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valores -->
+  <section class="section values" id="valores" aria-labelledby="values-title">
+    <div class="wrap">
+      <div class="values__head">
+        <p class="label reveal">Lo que nos caracteriza</p>
+        <h2 id="values-title" class="h2 h2--md reveal">Nuestros valores</h2>
+      </div>
+      <ol class="values__grid" role="list">
+        {
+          VALORES.map((v, i) => (
+            <li class="values__item reveal" data-delay={(i % 4) * 70}>
+              <span class="values__n num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="values__name">{v.nombre}</h3>
+              <p>{v.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Sostenibilidad -->
+  <section class="section sustain" id="sostenibilidad" aria-labelledby="sustain-title">
+    <div class="wrap grid sustain__grid">
+      <figure class="sustain__photo framed reveal">
+        <div class="reveal-mask photo">
+          <Picture name="cosecha" alt="Trabajador con un racimo de palma recién cosechado" sizes="(min-width: 1024px) 36vw, 88vw" />
+        </div>
+      </figure>
+      <div class="sustain__text">
+        <p class="label reveal">Sostenibilidad</p>
+        <h2 id="sustain-title" class="h2 h2--md reveal">
+          <span>Crecemos con</span>
+          <span class="sustain__title-2">nuestro núcleo palmero.</span>
+        </h2>
+        <p class="lead reveal">{SOSTENIBILIDAD.intro}</p>
+        <ol class="axes" role="list">
+          {
+            ejes.map((e, i) => (
+              <li class="axes__item reveal" data-delay={(i % 2) * 90}>
+                <span class="axes__n num">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="axes__title">{e.titulo}</h3>
+                <p>{e.texto}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <a class="link reveal" href="/sostenibilidad/">Programas y compromiso ambiental <Icon name="arrow" /></a>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="iscc iscc--oleo reveal">
+        <img class="iscc__seal" src="/img/iscc-520.webp" width="520" height="188" alt="ISCC Certificate Holder — International Sustainability & Carbon Certification" loading="lazy" decoding="async" />
+        <div class="iscc__body">
+          <h3 class="iscc__title">Certificación ISCC</h3>
+          <p class="muted">{SOSTENIBILIDAD.iscc}</p>
+        </div>
+        <div class="iscc__fundepalma">
+          <img src="/img/fundepalma.webp" width="225" height="183" alt="Fundepalma — Sembramos progreso social" loading="lazy" decoding="async" />
+          <p class="muted">Fundepalma, nuestra fundación, acompaña los programas sociales del núcleo palmero.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Noticias y comunicados -->
+  <section class="section news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="news__head">
+        <div>
+          <p class="label reveal">Actualidad</p>
+          <h2 id="news-title" class="h2 h2--md reveal">Noticias de Morano Oleo</h2>
+        </div>
+        <a class="link reveal" href="https://moranogruppo.com/noticias/" rel="noopener" target="_blank">Más en Morano Gruppo <Icon name="arrow-up-right" size={14} /></a>
+      </div>
+      <div class="news__grid">
+        {
+          NOTICIAS_GRUPPO.slice(0, 3).map((n, i) => (
+            <article class="news-card reveal" data-delay={i * 90}>
+              <a class="news-card__link" href={n.url} rel="noopener" target="_blank">
+                <div class="news-card__media photo">
+                  <Picture name={n.foto} alt="" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" />
+                </div>
+                <p class="news-card__src">Morano Gruppo</p>
+                <h3 class="news-card__title">{n.titulo}</h3>
+                <p class="news-card__text">{n.resumen}</p>
+                <span class="news-card__more">Leer <Icon name="arrow-up-right" size={14} /></span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+      <div class="docs-teaser reveal">
+        <div class="docs-teaser__head">
+          <h3 class="h3">Comunicados</h3>
+          <a class="link" href="/blog/">Todos los comunicados <Icon name="arrow" /></a>
+        </div>
+        <ul class="docs" role="list">
+          {
+            COMUNICADOS.slice(0, 3).map((c) => (
+              <li>
+                <a class="docs__item" href={`/${c.slug}/`}>
+                  <Icon name="doc" size={22} />
+                  <span class="docs__title">{c.titulo}</span>
+                  <span class="docs__date">{fecha(c.documento ?? c.fecha)}</span>
+                  <Icon name="arrow" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Morano Gruppo -->
+  <section class="gruppo-band" aria-labelledby="gruppo-title">
+    <div class="wrap gruppo-band__inner">
+      <div>
+        <p class="label">Morano Gruppo</p>
+        <h2 id="gruppo-title" class="h3 gruppo-band__title">Somos la planta de beneficio de Morano Gruppo, holding colombiano de aceites y grasas vegetales de palma.</h2>
+      </div>
+      <a class="btn btn--ghost" href={SITE.gruppoUrl} rel="noopener" target="_blank">Conocer Morano Gruppo <Icon name="arrow-up-right" size={16} /></a>
+    </div>
+  </section>
+
+  <Contacto />
+</Base>

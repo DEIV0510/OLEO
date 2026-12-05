@@ -1,0 +1,236 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(img|fonts|brand|video|docs)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-2",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-2/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/portada",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/portada/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/#nosotros",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/#nosotros",
+      "permanent": true
+    },
+    {
+      "source": "/nuestra-empresa",
+      "destination": "/#nosotros",
+      "permanent": true
+    },
+    {
+      "source": "/nuestra-empresa/",
+      "destination": "/#nosotros",
+      "permanent": true
+    },
+    {
+      "source": "/valores-corporativos",
+      "destination": "/#valores",
+      "permanent": true
+    },
+    {
+      "source": "/valores-corporativos/",
+      "destination": "/#valores",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/mantenimiento",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/mantenimiento/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/videos",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/videos/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/departaments",
+      "destination": "/departamentos/",
+      "permanent": true
+    },
+    {
+      "source": "/departaments/",
+      "destination": "/departamentos/",
+      "permanent": true
+    },
+    {
+      "source": "/sostenibility",
+      "destination": "/sostenibilidad/",
+      "permanent": true
+    },
+    {
+      "source": "/sostenibility/",
+      "destination": "/sostenibilidad/",
+      "permanent": true
+    },
+    {
+      "source": "/compromiso-social",
+      "destination": "/sostenibilidad/#programas",
+      "permanent": true
+    },
+    {
+      "source": "/compromiso-social/",
+      "destination": "/sostenibilidad/#programas",
+      "permanent": true
+    },
+    {
+      "source": "/compromiso-ambiental",
+      "destination": "/sostenibilidad/#ambiental",
+      "permanent": true
+    },
+    {
+      "source": "/compromiso-ambiental/",
+      "destination": "/sostenibilidad/#ambiental",
+      "permanent": true
+    },
+    {
+      "source": "/politica-general",
+      "destination": "/politicas/",
+      "permanent": true
+    },
+    {
+      "source": "/politica-general/",
+      "destination": "/politicas/",
+      "permanent": true
+    },
+    {
+      "source": "/alcance-iso-9001-version-2015",
+      "destination": "/politicas/",
+      "permanent": true
+    },
+    {
+      "source": "/alcance-iso-9001-version-2015/",
+      "destination": "/politicas/",
+      "permanent": true
+    },
+    {
+      "source": "/noticias",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/noticias/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/boletines",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/boletines/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/contac",
+      "destination": "/pqrs/",
+      "permanent": true
+    },
+    {
+      "source": "/contac/",
+      "destination": "/pqrs/",
+      "permanent": true
+    },
+    {
+      "source": "/trabaje-con-nosotros",
+      "destination": "/contacto/",
+      "permanent": true
+    },
+    {
+      "source": "/trabaje-con-nosotros/",
+      "destination": "/contacto/",
+      "permanent": true
+    }
+  ]
+}

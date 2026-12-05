@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { PQRS } from '../data/contenido.ts';
+import { SITE } from '../lib/site.ts';
+---
+
+<Base title="PQRS | Peticiones, quejas, reclamos y sugerencias — Morano Oleo" description="Política de transparencia de Morano Oleo: canales para solicitar información pública y presentar peticiones, quejas, reclamos o sugerencias." path="/pqrs/" current="/pqrs/">
+  <PageHead migas={[['PQRS']]} titulo={['PQRS', 'y transparencia.']} lead={PQRS.intro}>
+    <div class="hero__ctas">
+      <a class="btn" href="/contacto/?tipo=pqr">Enviar una PQR <Icon name="arrow" /></a>
+      <a class="btn btn--outline" href={`mailto:${SITE.email}?subject=PQRS`}>{SITE.email}</a>
+    </div>
+  </PageHead>
+
+  <section class="section pqrs" aria-label="Canales y documentos">
+    <div class="wrap grid pqrs__grid">
+      <div class="pqrs__col">
+        <h2 class="h3 reveal">Canales</h2>
+        <dl class="contact__list pqrs__channels reveal">
+          <div>
+            <dt>Correo</dt>
+            <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+          </div>
+          <div>
+            <dt>Teléfono</dt>
+            <dd><a href={SITE.telefonoHref}>{SITE.telefono}</a></dd>
+          </div>
+          <div>
+            <dt>Buzones de sugerencias</dt>
+            <dd>
+              <ul class="pqrs__plain" role="list">
+                {PQRS.buzones.map((b) => <li>{b}</li>)}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+        <h2 class="h3 pqrs__h reveal">Plazos de respuesta</h2>
+        {PQRS.plazos.map((p) => <p class="muted reveal">{p}</p>)}
+        <p class="muted reveal">También puede consultar nuestra gestión en el boletín informativo NotiRoble y en los comunicados de esta web.</p>
+      </div>
+      <div class="pqrs__col">
+        <h2 class="h3 reveal">Documentos disponibles al público</h2>
+        <ol class="pqrs__docs reveal" role="list">
+          {PQRS.publicos.map((d, i) => <li><span class="num">{String(i + 1).padStart(2, '0')}</span>{d}</li>)}
+        </ol>
+        <h2 class="h3 pqrs__h reveal">Documentos confidenciales</h2>
+        <ul class="pqrs__docs pqrs__docs--conf reveal" role="list">
+          {PQRS.confidenciales.map((d) => <li>{d}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

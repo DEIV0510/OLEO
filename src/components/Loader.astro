@@ -1,0 +1,17 @@
+---
+// Pantalla de carga: los cuatro marcos del logotipo aparecen con un barrido
+// diagonal y el nombre entra de izquierda a derecha; la cortina sube.
+// Solo en la primera visita de la sesión; sale en cuanto la portada está lista
+// (máx. ~1,9 s) y, sin JavaScript, sola.
+import brand from '../data/brand.json';
+const m = brand['oleo-mark'];
+const w = brand['oleo-word'];
+---
+
+<div class="loader" data-loader role="status" aria-label="Cargando Morano Oleo">
+  <div class="loader__inner">
+    <img class="loader__mark" src="/brand/oleo-mark.png" width={m.width} height={m.height} alt="" />
+    <img class="loader__word" src="/brand/oleo-word.png" width={w.width} height={w.height} alt="" />
+  </div>
+  <div class="loader__bar" aria-hidden="true"><span></span></div>
+</div>

@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { NAV, SITE } from '../lib/site.ts';
+const year = new Date().getFullYear();
+const enlaces = NAV.flatMap((l) => (l.sub ? l.sub : [l])) as { href: string; label: string; externo?: boolean }[];
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Logo class="site-footer__logo" eager={false} />
+        <p class="site-footer__desc">{SITE.descripcion}</p>
+        <a class="site-footer__gruppo" href={SITE.gruppoUrl} rel="noopener" target="_blank">
+          Una empresa de Morano Gruppo <Icon name="arrow-up-right" size={14} />
+        </a>
+      </div>
+      <nav class="site-footer__col" aria-label="Navegación">
+        <h2 class="site-footer__h">Navegación</h2>
+        <ul role="list">
+          <li><a href="/">Inicio</a></li>
+          {
+            enlaces.map((l) => (
+              <li>
+                <a href={l.href} rel={l.externo ? 'noopener' : undefined} target={l.externo ? '_blank' : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+          <li><a href="/contacto/">Contacto</a></li>
+        </ul>
+      </nav>
+      <address class="site-footer__col site-footer__contact">
+        <h2 class="site-footer__h">Oficina principal</h2>
+        <p>
+          <a href={SITE.mapsUrl} rel="noopener" target="_blank">
+            {SITE.direccion}
+            <br />
+            {SITE.ciudad}
+          </a>
+        </p>
+        <p><a href={SITE.telefonoHref}>{SITE.telefono}</a></p>
+        <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </address>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© {year} Morano Oleo. Todos los derechos reservados.</p>
+      <p>Magdalena · Colombia</p>
+    </div>
+  </div>
+</footer>
