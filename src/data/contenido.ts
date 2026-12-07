@@ -264,7 +264,7 @@ export const SOSTENIBILIDAD = {
     subtitulo: 'Asociación de Mujeres Emprendedoras de Tucurinca',
     texto: [
       'Nuestro proyecto modelo impulsa la equidad de género, el emprendimiento y la generación de ingresos en el núcleo palmero. La asociación nace en el programa de emprendimiento y empresarismo iniciado en 2015 para llevar desarrollo económico a las zonas de influencia del núcleo palmero de El Roble, con formación en desarrollo empresarial, decoración de eventos, arreglos navideños, cocina saludable y buenas prácticas de manipulación de alimentos.',
-      'En junio de 2018 se formalizó como la primera asociación de mujeres emprendedoras de Tucurinca, impulsada y acompañada por Morano Oleo y su fundación Fundepalma. Sus clientes principales son empresas del núcleo de El Roble, y ha ganado reconocimiento en colegios, extractoras y fincas con el suministro de comidas, refrigerios, pasabocas, decoración y organización de eventos y capacitaciones.',
+      'En junio de 2018 se formalizó como la primera asociación de mujeres emprendedoras de Tucurinca, impulsada y acompañada por Morano Oleo. Sus clientes principales son empresas del núcleo de El Roble, y ha ganado reconocimiento en colegios, extractoras y fincas con el suministro de comidas, refrigerios, pasabocas, decoración y organización de eventos y capacitaciones.',
     ],
     telefonos: [
       { texto: '317 590 7017', href: 'tel:+573175907017' },
