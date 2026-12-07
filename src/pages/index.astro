@@ -7,7 +7,7 @@ import { COMUNICADOS, HOME, NOTICIAS_GRUPPO, PRODUCTOS, SERVICIOS, SOSTENIBILIDA
 import { SITE } from '../lib/site.ts';
 import images from '../data/images.json';
 
-const poster = images['dron-poster'];
+const poster = images['tolva-poster'];
 const ejes = [
   { titulo: 'Educación', texto: 'Fomento lector y orientación vocacional para niños y jóvenes de Tucurinca.' },
   { titulo: 'Recreación', texto: 'Taekwondo para la población infantil de Tucurinca y cuento-terapia para el adulto mayor de Guacamayal.' },
@@ -23,10 +23,11 @@ const ejes = [
   overlayHeader
   showLoader
 >
-  <!-- Portada: video del dron sobre la planta (póster mientras carga, o fijo con movimiento reducido) -->
+  <!-- Portada: video vertical de la tolva de recepción (póster mientras carga). En
+       celular ocupa la pantalla; en computador va enmarcado a la derecha del título. -->
   <section class="hero hero--oleo" id="inicio" aria-labelledby="hero-title">
     <div class="hero__media" data-parallax="0.1">
-      <Picture name="dron-poster" alt="" sizes="100vw" class="hero__pic" priority />
+      <Picture name="tolva-poster" alt="" sizes="(min-width: 1024px) and (orientation: landscape) 30vw, 100vw" class="hero__pic" priority />
       <video
         class="hero__video"
         data-hero-video
@@ -38,8 +39,7 @@ const ejes = [
         height={poster.height}
         aria-hidden="true"
         tabindex="-1"
-        data-src="/video/planta-dron.mp4"
-        data-src-movil="/video/planta-dron-movil.mp4"></video>
+        data-src="/video/planta-tolva.mp4"></video>
     </div>
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="wrap hero__grid">
@@ -55,12 +55,6 @@ const ejes = [
           <a class="btn btn--ghost" href="/servicios/">Servicios</a>
         </div>
       </div>
-      <figure class="hero__inset">
-        <div class="framed hero__inset-frame">
-          <div class="photo"><Picture name="racimos" alt="Racimos de fruta fresca en el patio de la planta" sizes="(min-width: 1024px) 20vw, 1px" /></div>
-        </div>
-        <figcaption>Fruta fresca en el patio de la planta</figcaption>
-      </figure>
     </div>
     <div class="wrap">
       <div class="hero__foot">
@@ -70,7 +64,7 @@ const ejes = [
           <li>Una empresa de Morano Gruppo</li>
         </ul>
         <div class="hero__aside">
-          <p class="hero__caption">La planta vista desde el aire</p>
+          <p class="hero__caption">Recepción de fruta fresca en la planta</p>
           <button class="video-btn" type="button" data-video-toggle aria-pressed="false" hidden>
             <span class="video-btn__icon" aria-hidden="true"></span>
             <span class="visually-hidden" data-label>Pausar video</span>
@@ -108,7 +102,7 @@ const ejes = [
       </ol>
       <figure class="about__photo framed reveal">
         <div class="reveal-mask photo">
-          <Picture name="planta-exterior" alt="Exterior de la planta de beneficio con sus tuberías y tanques" sizes="(min-width: 1024px) 36vw, 92vw" />
+          <Picture name="recepcion" alt="Descarga de racimos de fruta fresca en el patio de la planta" sizes="(min-width: 1024px) 36vw, 92vw" />
         </div>
       </figure>
     </div>
@@ -121,6 +115,14 @@ const ejes = [
         <h2 class="purpose__h">Reseña histórica</h2>
         <p class="purpose__text">{HOME.resena}</p>
         <p class="purpose__note">{HOME.antecedentes}</p>
+        <figure class="purpose__fig">
+          <div class="framed">
+            <div class="photo">
+              <Picture name="placa-1977" alt="Placa de 1977 junto al primer desfrutador de la planta" sizes="(min-width: 1024px) 300px, 70vw" />
+            </div>
+          </div>
+          <figcaption>En 1977 se instalaron el primer desfrutador y el tornillo transportador de fruta: así comenzó la producción industrial de la extractora.</figcaption>
+        </figure>
       </div>
       <div class="purpose__item reveal" data-delay="120">
         <h2 class="purpose__h">Misión</h2>
@@ -178,9 +180,11 @@ const ejes = [
           SERVICIOS.map((s, i) => (
             <li class="card reveal" data-delay={i * 90}>
               <a class="card__link" href={`/servicios/#${s.slug}`}>
-                <span class="card__media photo">
-                  <Picture name={s.foto} alt="" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" />
-                </span>
+                {s.foto && (
+                  <span class="card__media photo">
+                    <Picture name={s.foto} alt="" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" />
+                  </span>
+                )}
                 <span class="card__n num">{String(i + 1).padStart(2, '0')}</span>
                 <h3 class="card__title">{s.titulo}</h3>
                 <p class="card__text">{s.texto}</p>
@@ -265,10 +269,6 @@ const ejes = [
         <div class="iscc__body">
           <h3 class="iscc__title">Certificación ISCC</h3>
           <p class="muted">{SOSTENIBILIDAD.iscc}</p>
-        </div>
-        <div class="iscc__fundepalma">
-          <img src="/img/fundepalma.webp" width="225" height="183" alt="Fundepalma — Sembramos progreso social" loading="lazy" decoding="async" />
-          <p class="muted">Fundepalma, nuestra fundación, acompaña los programas sociales del núcleo palmero.</p>
         </div>
       </div>
     </div>

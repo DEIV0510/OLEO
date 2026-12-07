@@ -1,13 +1,74 @@
 {
-  "dron-poster": {
-    "width": 1280,
-    "height": 720,
+  "tolva-poster": {
+    "width": 464,
+    "height": 832,
     "widths": [
+      464
+    ],
+    "color": "#080808",
+    "v": "55deb434"
+  },
+  "recepcion": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      640,
+      960
+    ],
+    "color": "#080808",
+    "v": "55fe41cb"
+  },
+  "placa-1977": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      640,
+      960
+    ],
+    "color": "#987838",
+    "v": "7976dbe8"
+  },
+  "torta": {
+    "width": 1600,
+    "height": 872,
+    "widths": [
+      640,
       960,
       1280
     ],
-    "color": "#d8d8c8",
-    "v": "86276f8e"
+    "color": "#b8d8e8",
+    "v": "0d5b3fdb"
+  },
+  "biomasa": {
+    "width": 1280,
+    "height": 720,
+    "widths": [
+      640,
+      960,
+      1280
+    ],
+    "color": "#080808",
+    "v": "16fef573"
+  },
+  "cascarilla": {
+    "width": 1280,
+    "height": 720,
+    "widths": [
+      640,
+      960,
+      1280
+    ],
+    "color": "#f8f8f8",
+    "v": "65346250"
+  },
+  "almendras": {
+    "width": 626,
+    "height": 470,
+    "widths": [
+      626
+    ],
+    "color": "#180808",
+    "v": "ac99a572"
   },
   "planta-tanques": {
     "width": 1600,
@@ -75,38 +136,6 @@
     "color": "#081818",
     "v": "fbf34219"
   },
-  "planta-exterior": {
-    "width": 1280,
-    "height": 960,
-    "widths": [
-      640,
-      960,
-      1280
-    ],
-    "color": "#4888e8",
-    "v": "710a1dac"
-  },
-  "planta-cielo": {
-    "width": 1600,
-    "height": 1067,
-    "widths": [
-      960,
-      1440,
-      1600
-    ],
-    "color": "#080808",
-    "v": "45a0fcb8"
-  },
-  "racimos": {
-    "width": 960,
-    "height": 1280,
-    "widths": [
-      640,
-      960
-    ],
-    "color": "#180808",
-    "v": "0744500e"
-  },
   "racimo": {
     "width": 1600,
     "height": 2401,
@@ -139,17 +168,6 @@
     ],
     "color": "#384828",
     "v": "6777f055"
-  },
-  "fruto": {
-    "width": 2560,
-    "height": 1509,
-    "widths": [
-      640,
-      960,
-      1280
-    ],
-    "color": "#d8c8b8",
-    "v": "0ef6e466"
   },
   "asistencia": {
     "width": 1200,

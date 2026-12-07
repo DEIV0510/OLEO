@@ -10,8 +10,8 @@ export const SITE = {
   ciudad: 'Santa Marta, Colombia',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Edificio+Bahia+Centro+Carrera+1C+22-58+Santa+Marta+Colombia',
   email: 'info@moranogruppo.com',
-  telefono: '(605) 421 4701',
-  telefonoHref: 'tel:+576054214701',
+  telefono: '+57 350 701 6570',
+  telefonoHref: 'tel:+573507016570',
   proveedoresUrl: 'http://190.60.61.98/Proveedores/',
   gruppoUrl: 'https://moranogruppo.com/',
 };

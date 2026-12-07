@@ -25,7 +25,7 @@ export const HOME = {
   resena:
     'Como resultado de un movimiento estratégico de Morano Gruppo nace, el 1 de abril de 2024, la planta extractora Morano Oleo, que se consolida en la agroindustria colombiana en el mercado de aceite crudo de palma, aceite de palmiste, POME y torta de palmiste.',
   antecedentes:
-    'Sus antecedentes están en Extractora El Roble S.A.S. (Extrarsa S.A.S.), creada cuando El Roble Agrícola S.A., compañía con más de 35 años de trayectoria en el sector de las oleaginosas, decidió especializar su actividad agroindustrial de extracción de aceites vegetales, con la participación como accionistas de un grupo de proveedores tradicionales de su núcleo palmero.',
+    'Sus antecedentes están en Extractora El Roble S.A.S. (Extrarsa S.A.S.), fundada en 1977 cuando El Roble Agrícola S.A., compañía con más de 35 años de trayectoria en el sector de las oleaginosas, decidió especializar su actividad agroindustrial de extracción de aceites vegetales, con la participación como accionistas de un grupo de proveedores tradicionales de su núcleo palmero.',
   mision:
     'Trabajamos bajo los mejores estándares de calidad para desarrollar y administrar de forma sostenible nuestros procesos, logrando eficiencia en la producción y fomentando oportunidades de crecimiento integral para nuestros colaboradores y la comunidad de la zona de influencia.',
 };
@@ -47,8 +47,12 @@ export interface Bloque {
   resumen: string;
   texto: string;
   puntos?: string[];
-  foto: Foto;
-  alt: string;
+  /** Sin foto, el bloque va solo con texto. */
+  foto?: Foto;
+  alt?: string;
+  /** Segunda foto, apaisada, debajo del texto. */
+  foto2?: Foto;
+  alt2?: string;
 }
 
 export const PRODUCTOS: Bloque[] = [
@@ -69,8 +73,8 @@ export const PRODUCTOS: Bloque[] = [
     texto:
       'Aceite de origen vegetal que se obtiene de la almendra (palmiste) del fruto de la palma Elaeis guineensis, por procesos de extracción mecánica o por solventes.',
     puntos: ['Productos de limpieza', 'Cosméticos', 'Alimentos', 'Industria oleoquímica'],
-    foto: 'fruto',
-    alt: 'Fruto de palma de aceite',
+    foto: 'almendras',
+    alt: 'Almendras de palma de aceite (palmiste)',
   },
   {
     slug: 'torta-de-palmiste',
@@ -79,8 +83,19 @@ export const PRODUCTOS: Bloque[] = [
     texto:
       'Se obtiene a partir de la almendra del fruto de palma de aceite. Es una gran fuente de energía y proteínas, por lo que se utiliza como materia prima para la producción de concentrados para animales, especialmente en el sector ganadero.',
     puntos: ['Concentrados para animales', 'Sector ganadero'],
-    foto: 'racimos',
-    alt: 'Racimos de fruta fresca en el patio de la planta',
+    foto: 'torta',
+    alt: 'Torta de palmiste en la planta',
+  },
+  {
+    slug: 'biomasas',
+    titulo: 'Biomasas',
+    resumen: 'Cascarilla, fibra y raquis.',
+    texto:
+      'Biomasa que resulta del proceso de extracción: la cascarilla que recubre la almendra, la fibra del mesocarpio y el raquis del racimo.',
+    foto: 'biomasa',
+    alt: 'Biomasa de palma acopiada en la planta',
+    foto2: 'cascarilla',
+    alt2: 'Cascarilla de palmiste',
   },
 ];
 

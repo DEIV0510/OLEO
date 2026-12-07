@@ -67,8 +67,38 @@
 .hero--oleo .hero__content {
   grid-column: 1 / span 9;
 }
-.hero--oleo .hero__inset {
-  grid-column: 10 / span 3;
+/* El video es vertical: en pantallas apaisadas va enmarcado a la derecha del
+   título (estirado a todo el ancho se vería borroso); en celular, a pantalla completa. */
+@media (min-width: 1024px) and (orientation: landscape) {
+  .hero--oleo .hero__content {
+    grid-column: 1 / span 7;
+  }
+  .hero--oleo .hero__title {
+    font-size: clamp(2.2rem, 4.3vw, 4.6rem);
+  }
+  .hero--oleo .hero__media {
+    inset: auto;
+    top: calc(var(--header-h) + clamp(24px, 4vh, 48px));
+    bottom: clamp(104px, 13vh, 132px);
+    right: max(var(--gutter), calc((100% - var(--maxw)) / 2 + var(--gutter)));
+    aspect-ratio: 464 / 832;
+  }
+  .hero--oleo .hero__media picture {
+    display: block;
+    overflow: hidden;
+  }
+  .hero--oleo .hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid var(--gold);
+    transform: translate(16px, 16px);
+    pointer-events: none;
+  }
+  .hero--oleo .hero__shade {
+    display: none;
+  }
 }
 .hero__video {
   position: absolute;
@@ -147,6 +177,9 @@
 .about__photo .photo {
   aspect-ratio: 4 / 3;
 }
+.about__photo img {
+  object-position: 50% 60%;
+}
 @media (max-width: 1023px) {
   .about .about__text,
   .pillars-home,
@@ -173,6 +206,32 @@
 }
 .purpose__item p + p {
   margin-top: 0;
+}
+/* Placa de 1977 */
+.purpose__fig {
+  width: min(100%, 300px);
+  margin-top: 10px;
+  --frame-x: 12px;
+  --frame-y: 12px;
+}
+.purpose__fig .photo {
+  aspect-ratio: 3 / 4;
+}
+.purpose__fig figcaption {
+  margin-top: 22px;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+/* Segunda foto de un bloque (p. ej. la cascarilla en Biomasas) */
+.line-block__extra {
+  margin-top: 36px;
+  --frame-x: 14px;
+  --frame-y: 14px;
+}
+.line-block__extra .photo {
+  aspect-ratio: 3 / 2;
 }
 
 /* ── Productos (portada): flecha en lugar del contador ── */
@@ -352,33 +411,16 @@
   margin-top: 28px;
 }
 
-/* ISCC + Fundepalma */
-@media (min-width: 1024px) {
+/* ISCC: sello + texto */
+.iscc--oleo {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.iscc--oleo .iscc__body {
+  max-width: 62ch;
+}
+@media (max-width: 600px) {
   .iscc--oleo {
-    grid-template-columns: auto minmax(0, 1.5fr) minmax(0, 1fr);
-  }
-}
-.iscc__fundepalma {
-  display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
-  gap: 16px;
-  align-items: center;
-  padding-left: clamp(16px, 2vw, 32px);
-  border-left: 1px solid var(--line);
-}
-.iscc__fundepalma img {
-  width: 76px;
-  height: auto;
-}
-.iscc__fundepalma .muted {
-  font-size: var(--fs-small);
-}
-@media (max-width: 1023px) {
-  .iscc__fundepalma {
-    grid-column: 1 / -1;
-    padding: 20px 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--line);
+    grid-template-columns: 1fr;
   }
 }
 

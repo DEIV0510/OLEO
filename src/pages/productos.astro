@@ -5,10 +5,10 @@ import Bloques from '../components/Bloques.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { PRODUCTOS } from '../data/contenido.ts';
 
-const lead = 'Del procesamiento del fruto de la palma Elaeis guineensis obtenemos aceite crudo de palma, aceite crudo de palmiste y torta de palmiste.';
+const lead = 'Del procesamiento del fruto de la palma Elaeis guineensis obtenemos aceite crudo de palma, aceite crudo de palmiste, torta de palmiste y biomasas (cascarilla, fibra y raquis).';
 ---
 
-<Base title="Productos | Aceite crudo de palma, aceite de palmiste y torta de palmiste — Morano Oleo" description={lead} path="/productos/" current="/productos/">
+<Base title="Productos | Aceite crudo de palma, aceite de palmiste, torta de palmiste y biomasas — Morano Oleo" description={lead} path="/productos/" current="/productos/">
   <PageHead migas={[['Productos']]} titulo={['Productos', 'de la palma de aceite.']} lead={lead} saltos={PRODUCTOS.map((p) => ({ href: `#${p.slug}`, label: p.titulo }))} saltosLabel="Productos" />
   <Bloques bloques={PRODUCTOS} puntosLabel="Usos" />
   <CtaBand titulo={['¿Necesita suministro', 'de aceite o torta?']} />
