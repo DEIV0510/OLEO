@@ -667,6 +667,16 @@
 .line-block__title {
   text-wrap: balance;
 }
+/* En computador: foto apaisada y texto centrado a su lado, para que un texto
+   corto no deje un hueco grande debajo (la foto sigue fija si el texto es largo) */
+@media (min-width: 1024px) {
+  .line-block__media .photo {
+    aspect-ratio: 4 / 3;
+  }
+  .line-block__body {
+    align-self: center;
+  }
+}
 
 /* ── Políticas ── */
 .policies__grid {
@@ -791,6 +801,33 @@
 }
 .cards--programs .card__media {
   aspect-ratio: 4 / 3;
+}
+/* Cinco programas: en 3 columnas la segunda fila (2 tarjetas) ocupa todo el ancho,
+   con la foto más apaisada para que mida lo mismo de alto que la primera fila */
+@media (min-width: 1024px) {
+  .cards--programs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .cards--programs .card {
+    grid-column: span 2;
+  }
+  .cards--programs .card:nth-child(3n + 4):nth-last-child(2),
+  .cards--programs .card:nth-child(3n + 5):last-child {
+    grid-column: span 3;
+  }
+  .cards--programs .card:nth-child(3n + 4):nth-last-child(2) .card__media,
+  .cards--programs .card:nth-child(3n + 5):last-child .card__media {
+    aspect-ratio: 2 / 1;
+  }
+}
+/* En 2 columnas, si queda una sola tarjeta al final, va a todo el ancho */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .cards--programs .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .cards--programs .card:last-child:nth-child(odd) .card__media {
+    aspect-ratio: 2 / 1;
+  }
 }
 .asomuetuc {
   background: var(--black);
