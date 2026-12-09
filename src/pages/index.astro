@@ -60,7 +60,7 @@ const ejes = [
       <div class="hero__foot">
         <ul class="hero__trust" role="list">
           <li>Certificación ISCC</li>
-          <li>Núcleo palmero del Magdalena</li>
+          <li>Núcleo Palmero Zona Norte</li>
           <li>Una empresa de Morano Gruppo</li>
         </ul>
         <div class="hero__aside">
@@ -110,21 +110,22 @@ const ejes = [
 
   <!-- Reseña y misión -->
   <section class="purpose" aria-label="Reseña histórica y misión">
-    <div class="wrap purpose__grid">
-      <div class="purpose__item reveal">
+    <div class="wrap purpose__grid purpose__grid--fig">
+      <div class="purpose__item purpose__item--resena reveal">
         <h2 class="purpose__h">Reseña histórica</h2>
         <p class="purpose__text">{HOME.resena}</p>
         <p class="purpose__note">{HOME.antecedentes}</p>
-        <figure class="purpose__fig">
-          <div class="framed">
-            <div class="photo">
-              <Picture name="placa-1977" alt="Placa de 1977 junto al primer desfrutador de la planta" sizes="(min-width: 1024px) 300px, 70vw" />
-            </div>
-          </div>
-          <figcaption>En 1977 se instalaron el primer desfrutador y el tornillo transportador de fruta: así comenzó la producción industrial de la extractora.</figcaption>
-        </figure>
       </div>
-      <div class="purpose__item reveal" data-delay="120">
+      <!-- En celular va después de la reseña; en computador, a la derecha (reseña y misión a la izquierda) -->
+      <figure class="purpose__fig reveal">
+        <div class="framed">
+          <div class="photo">
+            <Picture name="placa-1977" alt="Placa de 1977 junto al primer desfrutador de la planta" sizes="(min-width: 861px) 540px, 300px" />
+          </div>
+        </div>
+        <figcaption>En 1977 se instalaron el primer desfrutador y el tornillo transportador de fruta: así comenzó la producción industrial de la extractora.</figcaption>
+      </figure>
+      <div class="purpose__item purpose__item--mision reveal" data-delay="120">
         <h2 class="purpose__h">Misión</h2>
         <p class="purpose__text">{HOME.mision}</p>
       </div>

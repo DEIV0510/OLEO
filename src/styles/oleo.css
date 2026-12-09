@@ -223,6 +223,33 @@
   line-height: 1.55;
   color: rgba(255, 255, 255, 0.66);
 }
+/* En computador: reseña y misión a la izquierda, la placa a la derecha
+   (así ninguna columna queda vacía) */
+@media (min-width: 861px) {
+  .purpose__grid--fig {
+    grid-template-rows: auto 1fr;
+    row-gap: clamp(40px, 4vw, 56px);
+  }
+  .purpose__grid--fig .purpose__item--resena {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .purpose__grid--fig .purpose__item--mision {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .purpose__grid--fig .purpose__fig {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+    width: min(100%, 540px);
+    margin-top: 0;
+    --frame-x: 16px;
+    --frame-y: 16px;
+  }
+}
 
 /* Segunda foto de un bloque (p. ej. la cascarilla en Biomasas) */
 .line-block__extra {
