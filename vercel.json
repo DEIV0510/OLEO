@@ -231,6 +231,16 @@
       "source": "/trabaje-con-nosotros/",
       "destination": "/contacto/",
       "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/author/:path*",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }

@@ -1,6 +1,10 @@
 // Datos generales del sitio (moranooleo.com).
 export const SITE = {
   url: 'https://moranooleo.com',
+  // Etiqueta de Google de la web anterior (Site Kit): se conserva para no perder las estadísticas.
+  // Solo se carga en el dominio real (no cuenta morano4.vercel.app ni las pruebas locales).
+  gaId: 'GT-TBWHPV49',
+  gaHost: 'moranooleo.com',
   nombre: 'Morano Oleo',
   razonSocial: 'Morano Oleo — Planta de beneficio',
   descripcion:
