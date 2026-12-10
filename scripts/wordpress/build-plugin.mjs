@@ -145,6 +145,8 @@ writeFileSync(
 );
 writeFileSync(
   join(OUT, 'site', '.htaccess'),
+  // Sin listado de carpetas y sin ejecutar nada: aquí solo hay recursos estáticos.
+  'Options -Indexes\n<IfModule mod_authz_core.c>\n  <FilesMatch "\\.(?i:php[0-9]?|phtml|phar|pl|py|cgi|sh|shtml)$">\n    Require all denied\n  </FilesMatch>\n</IfModule>\n<IfModule mod_headers.c>\n  Header set X-Content-Type-Options "nosniff"\n  Header set Referrer-Policy "strict-origin-when-cross-origin"\n</IfModule>\n' +
   '<IfModule mod_mime.c>\n  AddType application/manifest+json .webmanifest\n  AddType font/woff2 .woff2\n  AddType image/avif .avif\n  AddType video/mp4 .mp4\n  AddType application/pdf .pdf\n</IfModule>\n<IfModule mod_headers.c>\n  <FilesMatch "\\.(avif|webp|jpe?g|png|svg|woff2|webmanifest|mp4|pdf)$">\n    Header set Cache-Control "public, max-age=2592000"\n  </FilesMatch>\n  <Files "intro.js">\n    Header set Cache-Control "public, max-age=86400"\n  </Files>\n</IfModule>\n'
 );
 // Archivos con huella en el nombre: caché de un año.
@@ -156,7 +158,7 @@ writeFileSync(
 // ── Imágenes: manifiesto (nombre → md5) y paquetes de menos de 7 MB ──
 const imgs = readdirSync(IMG_OUT).filter((n) => statSync(join(IMG_OUT, n)).isFile()).sort();
 for (const n of imgs) {
-  if (!/^[a-z0-9][a-z0-9._-]*\.(avif|webp|jpe?g|png|svg)$/i.test(n)) throw new Error(`Nombre de imagen no admitido por el plugin: ${n}`);
+  if (!/^[a-z0-9][a-z0-9._-]*\.(avif|webp|jpe?g|png)$/i.test(n)) throw new Error(`Nombre de imagen no admitido por el plugin: ${n}`);
 }
 const manifest = Object.fromEntries(imgs.map((n) => [n, createHash('md5').update(readFileSync(join(IMG_OUT, n))).digest('hex')]));
 writeFileSync(join(OUT, 'pages', 'img-manifest.json'), JSON.stringify(manifest));

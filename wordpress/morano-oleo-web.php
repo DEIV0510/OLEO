@@ -224,6 +224,12 @@ function mow_send( $file, $type, $status ) {
 	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
 	header( 'X-Frame-Options: DENY' );
 	header( 'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()' );
+	header( 'Cross-Origin-Opener-Policy: same-origin' );
+	// El resto de la política (scripts, imágenes, conexiones) va en el <meta> de cada página.
+	header( "Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'" );
+	if ( is_ssl() ) {
+		header( 'Strict-Transport-Security: max-age=31536000' );
+	}
 	if ( $cacheable ) {
 		header( 'Cache-Control: public, max-age=0, must-revalidate' );
 		header( 'X-LiteSpeed-Cache-Control: public,max-age=604800' );
@@ -306,15 +312,27 @@ function mow_handle_img_upload() {
 	$dir = mow_img_dir();
 	wp_mkdir_p( $dir );
 	mow_img_htaccess( dirname( $dir ) );
-	$n = 0;
+	$manifest = mow_img_manifest();
+	$n        = 0;
 	for ( $i = 0; $i < $zip->numFiles; $i++ ) {
 		$name = (string) $zip->getNameIndex( $i );
 		// Solo imágenes planas dentro de img/: nada de subcarpetas, «..» ni otros tipos.
-		if ( ! preg_match( '#^img/([a-z0-9][a-z0-9._-]*\.(?:avif|webp|jpe?g|png|svg))$#i', $name, $m ) || false !== strpos( $name, '..' ) ) {
+		if ( ! preg_match( '#^img/([a-z0-9][a-z0-9._-]*\.(?:avif|webp|jpe?g|png))$#i', $name, $m ) || false !== strpos( $name, '..' ) ) {
+			continue;
+		}
+		// Y solo las que la web espera, con su huella exacta (ningún otro archivo entra al servidor).
+		if ( ! isset( $manifest[ $m[1] ] ) ) {
+			continue;
+		}
+		$stat = $zip->statIndex( $i );
+		if ( ! $stat || $stat['size'] > 15 * 1024 * 1024 ) {
 			continue;
 		}
 		$data = $zip->getFromIndex( $i );
-		if ( false !== $data && false !== file_put_contents( $dir . '/' . $m[1], $data ) ) { // phpcs:ignore
+		if ( false === $data || md5( $data ) !== $manifest[ $m[1] ] ) {
+			continue;
+		}
+		if ( false !== file_put_contents( $dir . '/' . $m[1], $data ) ) { // phpcs:ignore
 			$n++;
 		}
 	}
@@ -324,17 +342,26 @@ function mow_handle_img_upload() {
 	exit;
 }
 
-/** Tipos y caché de las imágenes (Apache/LiteSpeed). */
+/**
+ * Tipos, caché y seguridad de la carpeta de imágenes (Apache/LiteSpeed): sin
+ * listado de archivos, sin ejecutar scripts y solo se sirven imágenes.
+ * Se reescribe si cambia (así una versión nueva del plugin actualiza las reglas).
+ */
 function mow_img_htaccess( $dir ) {
+	$rules = "# Morano Oleo — imágenes de la web. Solo imágenes; nada se ejecuta aquí.\n"
+		. "Options -Indexes\n"
+		. "<IfModule mod_authz_core.c>\n  <FilesMatch \"\\.(?i:php[0-9]?|phtml|phar|pl|py|cgi|sh|shtml|htm|html|svg|js)$\">\n    Require all denied\n  </FilesMatch>\n</IfModule>\n"
+		. "<IfModule mod_mime.c>\n  AddType image/avif .avif\n  AddType image/webp .webp\n</IfModule>\n"
+		. "<IfModule mod_headers.c>\n  Header set X-Content-Type-Options \"nosniff\"\n  <FilesMatch \"\\.(avif|webp|jpe?g|png)$\">\n    Header set Cache-Control \"public, max-age=2592000\"\n  </FilesMatch>\n</IfModule>\n";
 	$file = $dir . '/.htaccess';
-	if ( is_file( $file ) ) {
-		return;
+	if ( ! is_file( $file ) || file_get_contents( $file ) !== $rules ) { // phpcs:ignore
+		file_put_contents( $file, $rules ); // phpcs:ignore
 	}
-	file_put_contents( // phpcs:ignore
-		$file,
-		"<IfModule mod_mime.c>\n  AddType image/avif .avif\n  AddType image/webp .webp\n</IfModule>\n<IfModule mod_headers.c>\n  <FilesMatch \"\\.(avif|webp|jpe?g|png|svg)$\">\n    Header set Cache-Control \"public, max-age=2592000\"\n  </FilesMatch>\n</IfModule>\n"
-	);
-	file_put_contents( $dir . '/index.php', "<?php\n// Silence is golden.\n" ); // phpcs:ignore
+	foreach ( array( $dir, $dir . '/img' ) as $d ) {
+		if ( is_dir( $d ) && ! is_file( $d . '/index.php' ) ) {
+			file_put_contents( $d . '/index.php', "<?php\n// Silence is golden.\n" ); // phpcs:ignore
+		}
+	}
 }
 
 /**
@@ -375,6 +402,10 @@ function mow_admin_init() {
 	);
 	if ( get_option( 'mow_version' ) !== MOW_VERSION ) {
 		update_option( 'mow_version', MOW_VERSION, false );
+		// Reglas de seguridad de la carpeta de imágenes al día con esta versión.
+		if ( is_dir( mow_img_dir() ) ) {
+			mow_img_htaccess( dirname( mow_img_dir() ) );
+		}
 		mow_purge_cache();
 	}
 }
